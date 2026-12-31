@@ -6,6 +6,11 @@ All notable changes to doxor.js are documented here. The format is based on
 
 ## [Unreleased]
 
+### Fixed
+
+- Playground: the query controls now wrap cleanly and the results table scrolls horizontally on narrow
+  screens.
+
 ## [2.0.1] - 2026-09-29
 
 ### Fixed
