@@ -169,12 +169,13 @@ pre {
   font-size: 0.85rem;
 }
 
+.table-wrap {
+  overflow-x: auto;
+}
+
 table {
-  width: 100%;
   border-collapse: collapse;
   font-size: 0.9rem;
-  display: block;
-  overflow-x: auto;
 }
 
 th,
@@ -211,5 +212,57 @@ td {
 @media (prefers-color-scheme: dark) {
   #log .event {
     color: var(--green);
+  }
+}
+
+@media (max-width: 600px) {
+  .query {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 12px 10px;
+  }
+
+  .query-index,
+  .query-value,
+  .query > button {
+    grid-column: 1 / -1;
+  }
+
+  .query label {
+    min-height: 44px;
+  }
+
+  .query input:not([type="checkbox"]),
+  .query select,
+  .query button {
+    min-height: 44px;
+    font-size: 1rem;
+  }
+
+  .query-index,
+  .query-value {
+    flex-wrap: wrap;
+  }
+
+  .query-index select,
+  .query-value input[name="value"],
+  .query-limit input[name="limit"] {
+    flex: 1 1 8rem;
+    width: auto;
+    min-width: 0;
+  }
+
+  .query-value select {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+
+  .query-limit {
+    min-width: 0;
+  }
+
+  .query > button {
+    width: 100%;
   }
 }

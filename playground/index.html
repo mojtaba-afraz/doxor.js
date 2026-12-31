@@ -47,9 +47,9 @@
       <section class="card wide">
         <h2>Query</h2>
         <form id="query" class="query">
-          <label>where(<select name="index"></select>)</label>
-          <label>
-            <select name="op">
+          <label class="query-index">where(<select name="index" aria-label="where() index"></select>)</label>
+          <label class="query-value">
+            <select name="op" aria-label="Operator">
               <option value="">(all)</option>
               <option value="equals">equals</option>
               <option value="gt">gt</option>
@@ -58,19 +58,21 @@
               <option value="lte">lte</option>
               <option value="startsWith">startsWith</option>
             </select>
-            <input name="value" value="18" size="12" />
+            <input name="value" value="18" size="12" aria-label="Value" />
           </label>
-          <label><input type="checkbox" name="reverse" /> reverse()</label>
-          <label>limit(<input name="limit" type="number" min="0" size="4" />)</label>
+          <label class="query-reverse"><input type="checkbox" name="reverse" /> reverse()</label>
+          <label class="query-limit">limit(<input name="limit" type="number" min="0" size="4" />)</label>
           <button type="submit">Run</button>
         </form>
         <pre><code id="code"></code></pre>
-        <table>
-          <thead>
-            <tr><th>id</th><th>name</th><th>email</th><th>age</th><th>tags</th><th></th></tr>
-          </thead>
-          <tbody id="rows"></tbody>
-        </table>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>id</th><th>name</th><th>email</th><th>age</th><th>tags</th><th></th></tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
         <p id="summary" class="muted"></p>
       </section>
 
